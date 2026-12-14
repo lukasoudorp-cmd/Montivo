@@ -78,6 +78,10 @@ export function coordinateToScene(latitude: number, longitude: number, elevation
 export function createTerrainGeometry(mosaic: TerrainMosaic): THREE.BufferGeometry {
   const width = mosaic.tileMeters * 2 * SCENE_SCALE;
   const geometry = new THREE.PlaneGeometry(width, width, TERRAIN_SEGMENTS, TERRAIN_SEGMENTS);
+  const centerTile = tileCoordinates(DIEDAMSKOPF.center.latitude, DIEDAMSKOPF.center.longitude, mosaic.zoom);
+  const offsetX = (mosaic.x0 + 1 - centerTile.x) * mosaic.tileMeters * SCENE_SCALE;
+  const offsetZ = (centerTile.y - (mosaic.y0 + 1)) * mosaic.tileMeters * SCENE_SCALE;
+  geometry.userData.centerOffset = { x: offsetX, z: offsetZ };
   const positions = geometry.attributes.position;
   const colors: number[] = [];
   const low = new THREE.Color('#819a88');
@@ -85,8 +89,8 @@ export function createTerrainGeometry(mosaic: TerrainMosaic): THREE.BufferGeomet
   const high = new THREE.Color('#edf1ef');
 
   for (let i = 0; i < positions.count; i++) {
-    const x = positions.getX(i);
-    const z = -positions.getY(i);
+    const x = positions.getX(i) + offsetX;
+    const z = -positions.getY(i) + offsetZ;
     const latitude = DIEDAMSKOPF.center.latitude - z / (SCENE_SCALE * 110540);
     const longitude = DIEDAMSKOPF.center.longitude + x / (SCENE_SCALE * 111320 * Math.cos(THREE.MathUtils.degToRad(DIEDAMSKOPF.center.latitude)));
     const elevation = elevationAt(latitude, longitude, mosaic) ?? TERRAIN_BASE_ELEVATION;
