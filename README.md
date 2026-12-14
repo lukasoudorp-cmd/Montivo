@@ -1,18 +1,30 @@
 # Montivo
 
-Montivo is an interactive 3D ski-area exploration project. The first prototype uses a schematic alpine terrain scene as a technical foundation.
+Montivo is a browser-based 3D ski-area exploration project. Diedamskopf in Au-Schoppernau is the first development area.
 
-## Current prototype
+## Current development build
 
 - React + TypeScript + Vite
-- Three.js 3D terrain rendered in the browser
-- Orbit controls: drag to rotate, scroll/pinch to zoom
-- Toggleable piste, lift and label layers
-- Responsive layout for desktop, tablet and mobile browsers
+- Three.js 3D viewer with touch-friendly orbit controls
+- Real elevation tiles loaded from the AWS Terrain Tiles Terrarium endpoint
+- Ski piste and aerialway ways requested from OpenStreetMap through Overpass
+- Separate visibility controls for pistes, lifts and labels
+- Responsive layout for iPhone, iPad and desktop browsers
+- GitHub Actions production-build workflow configured (verification pending)
 
-## Important accuracy note
+## Geographic data and accuracy
 
-The current Diedamskopf scene is **illustrative, not geographically accurate**. The mountain shape, piste paths, lift cable and coordinates are placeholders. They must be replaced with verified elevation data and correctly licensed ski-area data before the scene can be described as a faithful model.
+The mountain-station reference point is published by Vorarlberg tourism: 47.3454224 N, 10.0275987 E.
+
+The current terrain loader requests a 2 × 2 group of Terrarium elevation tiles around that point. Terrarium PNG pixels are decoded into metre elevations. The AWS Terrain Tiles registry describes the dataset as global bare-earth terrain tiles. Its source documentation lists the Austrian terrain source as the Austrian digital terrain model. Terrain resolution and source coverage vary; this is not a survey-grade or piste-engineering model.
+
+Pistes and aerialways are requested live from OpenStreetMap. Coverage depends on what contributors have mapped. The data may be incomplete, simplified or outdated. The app deliberately does not invent missing piste or lift geometry.
+
+## Data attribution
+
+- Terrain: AWS Terrain Tiles / Mapzen. Austrian source attribution: © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich.
+- Pistes and aerialways: © OpenStreetMap contributors, available under the Open Database License (ODbL). See https://www.openstreetmap.org/copyright.
+- Mountain-station coordinate: Vorarlberg tourism, https://www.vorarlberg.travel/route/au-schoppernau-diedamskopf-schwarzwasserhuette/.
 
 ## Run locally
 
@@ -21,20 +33,24 @@ npm install
 npm run dev
 ```
 
-For a production build:
+Production build:
 
 ```bash
 npm run build
 ```
 
-## Planned milestones
+## Validation status
 
-1. Establish the interactive 3D viewer.
-2. Research and import a suitable digital elevation model for Diedamskopf.
-3. Add verified piste and lift geometry with source attribution.
-4. Add buildings, stations and points of interest.
-5. Improve terrain materials, performance and mobile controls.
+The production-build workflow is configured, but no completed GitHub Actions run is currently available for this branch. The code should be treated as unverified until the build passes in a browser or CI environment.
 
-## Data and attribution
+## Next milestones
 
-No third-party geographic dataset is bundled in this first prototype. Data sources and their licenses will be documented here when real geographic data is added.
+1. Validate terrain alignment and coverage against known Diedamskopf landmarks.
+2. Check OSM piste and lift coverage against the official piste map and local knowledge.
+3. Add mapped buildings, mountain restaurants, lift stations and village details.
+4. Improve terrain mesh detail, loading states and mobile performance.
+5. Add skiable surface and skiing physics only after the real terrain and piste network are validated.
+
+## Important
+
+This is an early prototype. It is not an official map, navigation aid, avalanche product or substitute for local piste information. Live data providers may rate-limit requests or be temporarily unavailable.
