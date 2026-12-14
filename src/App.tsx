@@ -45,7 +45,7 @@ export default function App() {
             <div className="section-title">BEDIENING <span>02</span></div>
             <div className="hint"><span className="hint-key">SLEPEN</span> Rondkijken</div>
             <div className="hint"><span className="hint-key">SCROLL</span> In- en uitzoomen</div>
-            <div className="hint"><span className="hint-key">TWEE VINGERS</span> Zoomen en draaien</div>
+            <div className="hint"><span className="hint-key">TWEE VINGERS</span> Zoomen en verschuiven</div>
           </div>
           <div className="sidebar-footer"><span className="footer-dot" /> MONTIVO BUILD 0.2.0 <span className="footer-spacer" /> DATA PREVIEW</div>
         </aside>
