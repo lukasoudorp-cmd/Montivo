@@ -68,7 +68,7 @@ export default function App() {
             <div className="strip-note">Gegevens kunnen onvolledig zijn.</div>
           </div>
           <div className="attribution">
-            Hoogte: AWS Terrain Tiles / Mapzen (Oostenrijk: digitaal terreinmodel Oostenrijk) ·
+            Hoogte: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">AWS Terrain Tiles / Mapzen</a> (Oostenrijks DGM) ·
             Pistes en liften: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap-bijdragers</a> (ODbL).
           </div>
         </section>
