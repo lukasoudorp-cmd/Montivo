@@ -10,7 +10,7 @@ Montivo is a browser-based 3D ski-area exploration project. Diedamskopf in Au-Sc
 - Ski piste and aerialway ways requested from OpenStreetMap through Overpass
 - Separate visibility controls for pistes, lifts and labels
 - Responsive layout for iPhone, iPad and desktop browsers
-- GitHub Actions build check
+- GitHub Actions production-build workflow configured (verification pending)
 
 ## Geographic data and accuracy
 
@@ -38,6 +38,10 @@ Production build:
 ```bash
 npm run build
 ```
+
+## Validation status
+
+The production-build workflow is configured, but no completed GitHub Actions run is currently available for this branch. The code should be treated as unverified until the build passes in a browser or CI environment.
 
 ## Next milestones
 
